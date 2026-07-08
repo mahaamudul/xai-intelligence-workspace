@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
+  --color-background: #09090B;
+  --color-foreground: #FAF9F6;
+  --color-muted: #8E8E93;
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #09090B;
+  --foreground: #FAF9F6;
+  --muted: #8E8E93;
+  --layout-padding-inline: 10vw;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  color: var(--foreground);
+  min-height: 100vh;
+  position: relative;
+}
+
+html {
+  background-color: var(--background);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: transparent;
+}
+
+/* Background image at 50% opacity — applied via pseudo-element so
+   the opacity does NOT affect any content/components layered above it. */
+body::before {
+  content: '';
+  position: fixed;       /* stays in place while page scrolls */
+  inset: 0;             /* covers full viewport */
+  z-index: 0;           /* behind all content */
+  background-image: url('/bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+  pointer-events: none; /* never blocks clicks */
+}
+
+/* Premium Layout Utility */
+.theme-container {
+  padding-left: var(--layout-padding-inline);
+  padding-right: var(--layout-padding-inline);
+}
+
+/* Sharp Silver Metallic Header Gradient */
+.text-gradient-metallic {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f1f5f9 25%,
+    #cbd5e1 50%,
+    #94a3b8 75%,
+    #475569 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
