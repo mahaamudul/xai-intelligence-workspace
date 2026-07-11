@@ -78,7 +78,7 @@ export default function Hero() {
   );
 
   return (
-    <section ref={sectionRef} className="relative w-full min-h-screen flex items-center justify-start bg-transparent overflow-hidden">
+    <section id="hero" ref={sectionRef} className="relative w-full min-h-screen flex items-center justify-start bg-transparent overflow-hidden">
 
       {/* Layer 0: 3D canvas — self-positions absolute, z-0 */}
       <HeroCube onAssemblyComplete={handleAssemblyComplete} />
